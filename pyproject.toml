@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "analyze-us-census-data"
+version = "0.1.0"
+description = "Streamlit demo: t-test on mock geographic mobility scores"
+requires-python = ">=3.10"
+dependencies = [
+  "streamlit>=1.28",
+  "scipy>=1.10",
+  "plotly>=5.18",
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov>=4.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q --cov=mobility_dashboard --cov-report=term-missing"
